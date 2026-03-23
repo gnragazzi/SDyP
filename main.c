@@ -4,7 +4,9 @@
 #define TRUE 1
 #define FALSE 0
 
-int flip_bit_n(int numero, int bit);
+int flip_bit_n(int numero, int n_bit){
+    return numero ^ (1 << n_bit);
+}
 
 int es_input_valido(char **argv, int argc, int *dimension, int *id_origen, int *id_destino) {
     if (argc != 4) {
@@ -76,7 +78,7 @@ void imprimir_camino(int q, int nodo_destino, int *camino) {
         convertir_int_a_binario(camino[j], q, numero_binario);
         printf("%d (%s)", camino[j], numero_binario);
 
-        if (camino[j] != nodo_destino) printf(" --> ");
+        if (camino[j] != nodo_destino) printf("\n   ↓\n");
 
         free(numero_binario);
     }
@@ -117,9 +119,5 @@ int main(int argc, char **argv) {
 
     free(camino);
     return 0;
-}
-
-int flip_bit_n(int numero, int n_bit) {
-    return numero ^ (1 << n_bit);
 }
 
